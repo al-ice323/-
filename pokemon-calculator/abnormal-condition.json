@@ -1,0 +1,59 @@
+{
+  "status_conditions": [
+    {
+      "name": "どく",
+      "type": "poison",
+      "effects": {
+        "damage": "max_hp/8 each turn",
+        "description": "ターン終了時に最大HPの1/8ダメージ"
+      }
+    },
+    {
+      "name": "もうどく",
+      "type": "badly_poison",
+      "effects": {
+        "damage": "max_hp/16 × ターン数",
+        "description": "ターン経過ごとにダメージ増加（1/16 → 2/16 → 3/16…）",
+        "reset_on_switch": true
+      }
+    },
+    {
+      "name": "やけど",
+      "type": "burn",
+      "effects": {
+        "damage": "max_hp/16 each turn",
+        "attack_modifier": 0.5,
+        "description": "ターン終了時ダメージ＋物理攻撃半減"
+      }
+    },
+    {
+      "name": "まひ",
+      "type": "paralysis",
+      "effects": {
+        "speed_modifier": 0.5,
+        "skip_turn_chance": 0.125,
+        "description": "素早さ半減＋12.5%で行動不能"
+      }
+    },
+    {
+      "name": "こおり",
+      "type": "freeze",
+      "effects": {
+        "cannot_move": true,
+        "thaw_chance": 0.25,
+        "auto_thaw_turn": 3,
+        "description": "基本行動不能、25%で回復、3回目で確定回復、炎技で解除"
+      }
+    },
+    {
+      "name": "ねむり",
+      "type": "sleep",
+      "effects": {
+        "cannot_move": true,
+        "duration": "1-3 turns",
+        "special_moves": ["いびき", "ねごと"],
+        "description": "1〜3ターン行動不能（特定技のみ使用可）"
+      }
+    }
+  ]
+}

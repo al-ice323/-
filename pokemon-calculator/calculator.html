@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+
+<title>素早さ計算機</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  h2 {
+    text-align: center;
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+  }
+
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .toggle-btn {
+    padding: 8px 12px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #eee;
+  }
+
+  .toggle-btn.active {
+    background: #4CAF50;
+    color: white;
+  }
+
+  .result {
+    margin-top: 20px;
+    padding: 10px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+  }
+</style>
+
+</head>
+<body>
+
+ <div class="container">
+ <h2>＜素早さ計算機＞</h2>
+
+ <label>相手ポケモン</label>
+ <input type="text" id="search" name="num1" list="pokemonList" placeholder="名前を入力">
+ <datalist id="pokemonList"></datalist>
+ <script>
+ fetch("pokemon-data.json")
+  .then(res => res.json())
+  .then(data => {
+    const list = document.getElementById("pokemonList");
+
+    data.forEach(pokemon => {
+      const option = document.createElement("option");
+      option.value = pokemon.name;
+      list.appendChild(option);
+    });
+  });
+ </script>
+ 
+
+ <label>自分ポケモン</label>
+ <input type="text" id="search" name="num2" list="pokemonList" placeholder="名前を入力">
+ <datalist id="pokemonList"></datalist>
+ <script>
+ fetch("pokemon-data.json")
+  .then(res => res.json())
+  .then(data => {
+    const list = document.getElementById("pokemonList");
+
+    data.forEach(pokemon => {
+      const option = document.createElement("option");
+      option.value = pokemon.name;
+      list.appendChild(option);
+    });
+  });
+ </script>
+
+  <label>道具 (num3)</label>
+  <div class="button-group">
+    <div class="toggle-btn">こだわりスカーフ</div>
+    <div class="toggle-btn">その他1</div>
+    <div class="toggle-btn">その他2</div>
+  </div>
+
+  <label>積技 (num4)</label>
+  <div class="button-group">
+    <div class="toggle-btn">+1</div>
+    <div class="toggle-btn">+2</div>
+    <div class="toggle-btn">+3</div>
+  </div>
+
+  <label>特性 (num5)</label>
+  <div class="button-group">
+    <div class="toggle-btn">特性1</div>
+    <div class="toggle-btn">特性2</div>
+  </div>
+
+  <label>天気 (num6)</label>
+  <div class="button-group">
+    <div class="toggle-btn">晴れ</div>
+    <div class="toggle-btn">雨</div>
+  </div>
+
+  <label>性格補正 (num7)</label>
+  <div class="button-group">
+    <div class="toggle-btn" id="natureBtn">ON/OFF</div>
+  </div>
+
+  <div class="result">
+    <p>相手実数値 (num8): <span id="resultY">-</span></p>
+    <p>必要努力値 (num9): <span id="resultN">-</span></p>
+  </div>
+</div>
+
+<script>
+  // ボタンのON/OFF切り替え
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>
